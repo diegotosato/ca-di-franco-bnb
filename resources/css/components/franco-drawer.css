@@ -1,0 +1,65 @@
+/* franco-drawer.css — solo cassetto flottante + pulsante mobile (non caricato in Contatti, che ha la chat inline) */
+.franco {
+    position: fixed;
+    z-index: 60;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    width: min(26rem, calc(100vw - 2rem));
+    height: min(40rem, calc(100dvh - 2rem));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sheet);
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity var(--dur-2),
+        transform var(--dur-2) var(--ease-out);
+}
+.franco.is-open {
+    opacity: 1;
+    transform: none;
+}
+.f-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--line);
+}
+.f-head h2 {
+    font-size: var(--step-0);
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+.f-head p {
+    font-size: var(--step--1);
+    color: var(--text-muted);
+}
+.f-head .grow {
+    flex: 1;
+}
+.fab {
+    position: fixed;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 50;
+    box-shadow: var(--shadow-lift);
+}
+
+@media (min-width: 900px) {
+    .fab {
+        display: none;
+    }
+}
+@media (max-width: 640px) {
+    .franco {
+        inset: auto 0 0 0;
+        width: 100%;
+        height: 88dvh;
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    }
+}

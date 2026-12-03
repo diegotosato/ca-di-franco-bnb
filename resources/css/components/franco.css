@@ -1,0 +1,190 @@
+/* franco.css — messaggi e parti interne di Franco (widget a cassetto e chat inline) */
+
+/* ===== MESSAGGI E PARTI INTERNE DI FRANCO (widget e chat inline) ===== */
+.msg {
+    padding: 0.65rem 0.9rem;
+}
+
+.msg--franco {
+    background: var(--bg-sunk);
+    justify-self: start;
+    align-self: flex-start;
+    clip-path: xywh(0 0px 100% 100% round 0 10px 10px 10px);
+}
+
+.msg--you {
+    background: var(--accent);
+    color: var(--accent-on);
+    justify-self: end;
+    align-self: flex-end;
+    clip-path: xywh(0 0px 100% 100% round 10px 0 10px 10px);
+}
+
+.msg--err {
+    background: var(--bg-sunk);
+    border: 2px solid var(--err);
+    justify-self: start;
+    align-self: flex-start;
+}
+
+.dots {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+}
+
+.dots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: dot 1s infinite;
+}
+
+.dots i:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.dots i:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes dot {
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.f-log {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 31px,
+        var(--line) 31px 32px
+    );
+}
+
+.f-log .msg {
+    max-width: 90%;
+    font-size: 0.95rem;
+}
+
+.f-empty {
+    margin: auto;
+    text-align: center;
+    max-width: 26ch;
+    color: var(--text-muted);
+    background: var(--surface);
+    padding: var(--space-3);
+}
+
+.f-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.f-card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid var(--accent-2);
+    border-radius: var(--radius-ui);
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.f-card i {
+    color: var(--accent-2);
+}
+
+.f-chips {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+}
+
+.f-chips .chip {
+    white-space: nowrap;
+    scroll-snap-align: start;
+}
+
+.f-form {
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+}
+
+.input-chat {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.f-form input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.error-message {
+    display: block;
+    width: 100%;
+    padding: 0 0.9rem;
+    border: 2px solid var(--err-sub);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--err-sub);
+    text-align: center;
+    margin-top: 10px;
+}
+
+#btn-mobile-view {
+    display: none;
+}
+
+@media screen and (max-width: 480px) {
+    #btn-mobile-view {
+        display: inline-flex;
+    }
+
+    #btn-large-view {
+        display: none;
+    }
+}
+
+.chat-link {
+    display: block;
+    width: fit-content;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 500px;
+    color: white;
+    background-color: var(--chat-link);
+    margin-top: 10px;
+
+    i {
+        font-size: 12px;
+    }
+}

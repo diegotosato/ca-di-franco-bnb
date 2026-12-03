@@ -1,0 +1,92 @@
+/* camere.css — solo regole della pagina Camere & Servizi */
+
+/* ===== BANNER ===== */
+.banner {
+    --ar: 16/10;
+    margin-top: var(--space-6);
+}
+@media (min-width: 900px) {
+    .banner {
+        --ar: 21/8;
+    }
+}
+
+/* ===== FILTRI ===== */
+.filters {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
+    margin-top: var(--space-7);
+    border-block: 1px solid var(--line);
+}
+.fgroup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+.fgroup > span {
+    font-weight: 600;
+    min-width: 7rem;
+}
+@media (min-width: 900px) {
+    .filters {
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+    }
+}
+/* ===== SERVIZI (elenco a righe, come un menù) ===== */
+.services {
+    margin-top: var(--space-9);
+    padding: var(--space-9) 0;
+    background: var(--bg-sunk);
+    scroll-margin-top: var(--header-h);
+}
+.services .intro {
+    max-width: 46ch;
+    margin-top: var(--space-3);
+    color: var(--text-muted);
+}
+.svc {
+    list-style: none;
+    margin: var(--space-7) 0 0;
+    padding: 0;
+    border-top: 2px solid var(--text);
+}
+.svc li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+}
+.svc i {
+    width: 2rem;
+    text-align: center;
+    font-size: var(--step-1);
+    color: var(--accent-2);
+}
+.svc h3 {
+    font: 600 var(--step-1)/1.2 var(--font-display);
+}
+.svc .st {
+    grid-column: 2;
+    color: var(--text-muted);
+    font-size: var(--step--1);
+}
+.svc .st b {
+    color: var(--accent);
+    font-weight: 600;
+}
+@media (min-width: 700px) {
+    .svc li {
+        grid-template-columns: auto 1fr auto;
+    }
+    .svc .st {
+        grid-column: auto;
+        text-align: right;
+        font-size: var(--step-0);
+    }
+}
