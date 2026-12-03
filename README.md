@@ -30,9 +30,7 @@ Le foto delle tre camere presenti sono associate agli slug in `HomePageControlle
 ## Limitazioni
 
 - La chat richiede un provider Gemini configurato. La cronologia testuale è legata alla sessione e non è una memoria permanente.
-- Il pulsante nella sezione dedicata a Franco della homepage non è collegato alla chat; per aprirla si usa il pulsante flottante. I link telefonici `tel:` non vengono visualizzati nella chat.
 - Il modulo contatti è presente, ma il controller invia l'email all'indirizzo inserito dall'utente, non a quello della struttura. Il flusso va verificato prima dell'uso.
-- La tabella delle prenotazioni non è collegata a un sistema di disponibilità per date o di prenotazione online.
 - I recapiti e i contenuti del sito sono dimostrativi e vanno verificati prima di un eventuale uso reale.
 
 Per eseguire i test: `php artisan test --compact`.

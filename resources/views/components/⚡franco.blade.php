@@ -112,6 +112,7 @@ new class extends Component {
                                         str_starts_with($url, 'mailto:') ||
                                         str_starts_with($url, 'https://') ||
                                         str_starts_with($url, 'http://') ||
+                                        str_starts_with($url, 'tel:') ||
                                         str_starts_with($url, '/');
                                 @endphp
 
