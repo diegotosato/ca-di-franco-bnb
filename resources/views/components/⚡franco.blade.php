@@ -19,20 +19,32 @@ new class extends Component {
             ],
         );
 
-        $messages = session()->get('chat_messages', []);
-
-        $previousMessages = array_map(function (array $item) {
-            $content = is_array($item['content'] ?? null) ? json_encode($item['content']) : (string) ($item['content'] ?? '');
-
-            return new Message((string) $item['role'], $content);
-        }, $messages);
-
         $currentPrompt = $this->user_message;
         $this->user_message = '';
 
+        // 1. Recupera lo storico dalla sessione
+        // Cerca la chiave 'chat_messages' nella sessione dell'utente.
+        // Se non esiste ancora (es. al primo messaggio), restituisce un array vuoto [] come fallback
+        // per evitare che $messages sia null e mandi in errore il successivo array_map()
+        $messages = session()->get('chat_messages', []);
+
+        // 2. Mappa lo storico in oggetti Message per Laravel AI
+        /*
+         * Trasforma lo storico dei messaggi recuperato dalla sessione ($messages) in un array
+         * di oggetti Message compatibili con Laravel AI ($previousMessages).
+         *
+         * - array_map() cicla ogni singolo elemento ($item) dell'array $messages.
+         * - Per ogni elemento estrae i valori delle chiavi 'role' e 'content' (scartando eventuali dati extra
+         *   come 'links' che servono solo a Blade) e li passa come argomenti al costruttore di Message.
+         * - Restituisce il nuovo array pronto per essere passato all'agente tramite ->withMessages().
+         */
+        $previousMessages = array_map(fn(array $item) => new Message($item['role'], $item['content']), $messages);
+
+        // 3. Interroga AgentFranco passando lo storico
         $agent = new AgentFranco();
         $response = $agent->withMessages($previousMessages)->prompt($currentPrompt);
 
+        // 4. Aggiunge il nuovo scambio all'array
         $messages[] = [
             'role' => 'user',
             'content' => (string) $currentPrompt,
@@ -40,11 +52,12 @@ new class extends Component {
 
         $messages[] = [
             'role' => 'assistant',
-            'content' => (string) $response['franco'],
+            'content' => (string) ($response['franco'] ?? ''),
             'links' => is_array($response['links'] ?? null) ? $response['links'] : [],
         ];
 
-        session()->put('chat_messages', $messages);
+        // 5. Salva in sessione mantenendo solo gli ultimi 20 messaggi per non appesantirla
+        session()->put('chat_messages', array_slice($messages, -20));
     }
 
     #[On('open_franco')]
@@ -134,7 +147,7 @@ new class extends Component {
                 <label class="sr" for="f-input">La tua domanda per Franco</label>
                 <input id="f-input" type="text" placeholder="La tua domanda..." wire:model="user_message">
 
-                <button class="btn btn-primary" type="submit">Invia</button>
+                <button class="btn btn-primary" type="submit" wire:loading.attr="disabled">Invia</button>
             </div>
 
             @error('user_message')
